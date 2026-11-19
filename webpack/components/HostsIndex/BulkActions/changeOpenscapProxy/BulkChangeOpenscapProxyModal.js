@@ -2,7 +2,6 @@ import React, { useState, useEffect } from 'react';
 import PropTypes from 'prop-types';
 import { useDispatch, useSelector } from 'react-redux';
 import {
-  Modal,
   Button,
   Grid,
   GridItem,
@@ -11,6 +10,10 @@ import {
   Stack,
   StackItem,
   Skeleton,
+  Modal,
+  ModalHeader,
+  ModalBody,
+  ModalFooter,
 } from '@patternfly/react-core';
 import { SimpleDropdown } from '@patternfly/react-templates';
 import { foremanUrl } from 'foremanReact/common/helpers';
@@ -160,47 +163,50 @@ const BulkChangeOpenscapProxyModal = ({
       isOpen={isOpen}
       onClose={handleModalClose}
       onEscapePress={handleModalClose}
-      title={__('Assign OpenSCAP Proxy')}
       variant="small"
       position="top"
-      actions={modalActions}
       id="bulk-change-openscap-proxy-modal"
       key="bulk-change-openscap-proxy-modal"
       ouiaId="bulk-change-openscap-proxy-modal"
+      hasAnimations={false}
     >
-      <Stack hasGutter>
-        <StackItem>{descriptionText}</StackItem>
-        {proxyStatus === STATUS.RESOLVED && proxies?.results?.length > 0 && (
-          <StackItem>
-            <Grid>
-              <GridItem span={8}>
-                <Form>
-                  <FormGroup label={__('Select OpenSCAP Proxy')}>
-                    <SimpleDropdown
-                      id="openscap-proxy-select"
-                      ouiaId="bulk-change-openscap-proxy-select"
-                      toggleContent={
-                        proxyId
-                          ? getProxyLabel(proxyId)
-                          : __('Select OpenSCAP Proxy')
-                      }
-                      initialItems={proxyItems}
-                    />
-                  </FormGroup>
-                </Form>
-              </GridItem>
-            </Grid>
-          </StackItem>
-        )}
-        {proxyStatus === STATUS.RESOLVED &&
-          (!proxies?.results || proxies.results.length === 0) &&
-          __(
-            'No OpenSCAP Proxies available. Please configure a Smart Proxy with the OpenSCAP feature.'
+      <ModalHeader title={__('Assign OpenSCAP Proxy')} />
+      <ModalBody>
+        <Stack hasGutter>
+          <StackItem>{descriptionText}</StackItem>
+          {proxyStatus === STATUS.RESOLVED && proxies?.results?.length > 0 && (
+            <StackItem>
+              <Grid>
+                <GridItem span={8}>
+                  <Form>
+                    <FormGroup label={__('Select OpenSCAP Proxy')}>
+                      <SimpleDropdown
+                        id="openscap-proxy-select"
+                        ouiaId="bulk-change-openscap-proxy-select"
+                        toggleContent={
+                          proxyId
+                            ? getProxyLabel(proxyId)
+                            : __('Select OpenSCAP Proxy')
+                        }
+                        initialItems={proxyItems}
+                      />
+                    </FormGroup>
+                  </Form>
+                </GridItem>
+              </Grid>
+            </StackItem>
           )}
-        {proxyStatus === STATUS.PENDING && (
-          <Skeleton screenreaderText="Loading contents" />
-        )}
-      </Stack>
+          {proxyStatus === STATUS.RESOLVED &&
+            (!proxies?.results || proxies.results.length === 0) &&
+            __(
+              'No OpenSCAP Proxies available. Please configure a Smart Proxy with the OpenSCAP feature.'
+            )}
+          {proxyStatus === STATUS.PENDING && (
+            <Skeleton screenreaderText="Loading contents" />
+          )}
+        </Stack>
+      </ModalBody>
+      <ModalFooter>{modalActions}</ModalFooter>
     </Modal>
   );
 };

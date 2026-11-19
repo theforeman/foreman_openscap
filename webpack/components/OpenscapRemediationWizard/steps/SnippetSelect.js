@@ -8,14 +8,15 @@ import {
   Radio,
   Alert,
 } from '@patternfly/react-core';
+import { ExclamationCircleIcon } from '@patternfly/react-icons';
 
 import { translate as __ } from 'foremanReact/common/I18n';
 import { STATUS } from 'foremanReact/constants';
 import Loading from 'foremanReact/components/Loading';
+import { EmptyStatePattern as EmptyState } from 'foremanReact/components/common/EmptyState';
 
 import OpenscapRemediationWizardContext from '../OpenscapRemediationWizardContext';
 import WizardHeader from '../WizardHeader';
-import EmptyState from '../../EmptyState';
 import { errorMsg, supportedRemediationSnippets } from '../helpers';
 
 const URN_TAIL_SEGMENTS = -2;
@@ -144,10 +145,10 @@ const SnippetSelect = () => {
       </Form>
     ) : (
       <EmptyState
-        ouiaEmptyStateTitleId="oscap-rem-wiz-empty-state-title"
-        error
-        title={__('Error!')}
-        body={errorMsg(logError)}
+        header={__('Error!')}
+        description={errorMsg(logError)}
+        icon={<ExclamationCircleIcon />}
+        status="danger"
       />
     );
 
