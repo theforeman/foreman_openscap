@@ -30,7 +30,7 @@ import {
   InteractiveLegendSymbol,
   XAxisTickLabel,
 } from 'foremanReact/components/common/charts/helpers/LegendHelpers';
-import EmptyState from '../EmptyState';
+import { EmptyStatePattern as EmptyState } from 'foremanReact/components/common/EmptyState';
 
 import {
   processChartData,
@@ -157,12 +157,7 @@ const LineChart = ({
   );
 
   if (!hasChartData(data, xAxisDataLabel) || !chartData) {
-    return (
-      <EmptyState
-        ouiaEmptyStateTitleId="openscap-line-chart-empty-state-title"
-        title={noDataMsg}
-      />
-    );
+    return <EmptyState header={noDataMsg} />;
   }
 
   const hasExplicitSize = size?.width > 0 && size?.height > 0;
