@@ -19,3 +19,7 @@ jobs:
     uses: theforeman/actions/.github/workflows/foreman_plugin.yml@v1
     with:
       plugin: foreman_openscap
+      # PatternFly 6 core PR. Drop these once it lands in develop.
+      # https://github.com/theforeman/foreman/pull/11422
+      foreman_repository: theforeman/foreman
+      foreman_version: refs/pull/11422/head
