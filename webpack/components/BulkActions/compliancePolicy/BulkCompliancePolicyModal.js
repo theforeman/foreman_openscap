@@ -3,21 +3,21 @@ import PropTypes from 'prop-types';
 import { FormattedMessage } from 'react-intl';
 import { useDispatch, useSelector } from 'react-redux';
 import {
-  Modal,
   Button,
-  TextContent,
-  Text,
+  Content,
   Select,
   SelectOption,
   SelectList,
   MenuToggle,
   Spinner,
   EmptyState,
-  EmptyStateHeader,
-  EmptyStateIcon,
   EmptyStateBody,
   Flex,
   FlexItem,
+  Modal,
+  ModalHeader,
+  ModalBody,
+  ModalFooter,
 } from '@patternfly/react-core';
 import { ExclamationCircleIcon, SearchIcon } from '@patternfly/react-icons';
 import { STATUS } from 'foremanReact/constants';
@@ -178,16 +178,16 @@ const BulkCompliancePolicyModal = ({
       isOpen={isOpen}
       onClose={handleModalClose}
       onEscapePress={handleModalClose}
-      title={title}
       variant="medium"
       position="top"
-      actions={modalActions}
       id="bulk-compliance-policy-modal"
       key="bulk-compliance-policy-modal"
       ouiaId="bulk-compliance-policy-modal"
+      hasAnimations={false}
     >
-      <TextContent>
-        <Text ouiaId="bulk-compliance-policy-count">
+      <ModalHeader title={title} />
+      <ModalBody>
+        <Content component="p" ouiaId="bulk-compliance-policy-count">
           {selectAllHostsMode ? (
             <FormattedMessage
               id="bulk-compliance-policy-all-hosts"
@@ -208,75 +208,77 @@ const BulkCompliancePolicyModal = ({
               }}
             />
           )}
-        </Text>
-        <Text ouiaId="bulk-compliance-policy-warning">{warningMessage}</Text>
-      </TextContent>
+        </Content>
+        {warningMessage}
 
-      {policiesStatus === STATUS.PENDING && (
-        <Flex
-          direction={{ default: 'column' }}
-          alignItems={{ default: 'alignItemsCenter' }}
-          spaceItems={{ default: 'spaceItemsSm' }}
-        >
-          <FlexItem>
-            <Spinner size="lg" aria-label={__('Loading policies')} />
-          </FlexItem>
-          <FlexItem>
-            <Text ouiaId="loading-policies-text">
-              {__('Loading policies...')}
-            </Text>
-          </FlexItem>
-        </Flex>
-      )}
+        {policiesStatus === STATUS.PENDING && (
+          <Flex
+            direction={{ default: 'column' }}
+            alignItems={{ default: 'alignItemsCenter' }}
+            spaceItems={{ default: 'spaceItemsSm' }}
+          >
+            <FlexItem>
+              <Spinner size="lg" aria-label={__('Loading policies')} />
+            </FlexItem>
+            <FlexItem>
+              <Content component="p" ouiaId="loading-policies-text">
+                {__('Loading policies...')}
+              </Content>
+            </FlexItem>
+          </Flex>
+        )}
 
-      {policiesStatus === STATUS.ERROR && (
-        <EmptyState>
-          <EmptyStateHeader
+        {policiesStatus === STATUS.ERROR && (
+          <EmptyState
+            headingLevel="h4"
+            icon={ExclamationCircleIcon}
             titleText={__('Failed to load policies')}
-            icon={<EmptyStateIcon icon={ExclamationCircleIcon} />}
-            headingLevel="h4"
-          />
-          <EmptyStateBody>
-            {policiesError || __('An error occurred while fetching policies.')}
-          </EmptyStateBody>
-        </EmptyState>
-      )}
+            status="danger"
+          >
+            <EmptyStateBody>
+              {policiesError ||
+                __('An error occurred while fetching policies.')}
+            </EmptyStateBody>
+          </EmptyState>
+        )}
 
-      {policiesStatus === STATUS.RESOLVED && policies?.results?.length === 0 && (
-        <EmptyState>
-          <EmptyStateHeader
+        {policiesStatus === STATUS.RESOLVED && policies?.results?.length === 0 && (
+          <EmptyState
+            headingLevel="h4"
+            icon={SearchIcon}
             titleText={__('No policies available')}
-            icon={<EmptyStateIcon icon={SearchIcon} />}
-            headingLevel="h4"
-          />
-          <EmptyStateBody>
-            {__(
-              'There are no compliance policies available in your current organization and location.'
-            )}
-          </EmptyStateBody>
-        </EmptyState>
-      )}
+          >
+            <EmptyStateBody>
+              {__(
+                'There are no compliance policies available in your current organization and location.'
+              )}
+            </EmptyStateBody>
+          </EmptyState>
+        )}
 
-      {policiesStatus === STATUS.RESOLVED && policies?.results?.length > 0 && (
-        <Select
-          id="compliance-policy-select"
-          isOpen={policySelectOpen}
-          selected={policyId}
-          onSelect={handlePolicySelect}
-          onOpenChange={isSelectOpen => setPolicySelectOpen(isSelectOpen)}
-          toggle={toggle}
-          shouldFocusToggleOnSelect
-          ouiaId="bulk-compliance-policy-select"
-        >
-          <SelectList>
-            {policies.results.map(policy => (
-              <SelectOption key={policy.id} value={policy.id.toString()}>
-                {policy.name}
-              </SelectOption>
-            ))}
-          </SelectList>
-        </Select>
-      )}
+        {policiesStatus === STATUS.RESOLVED && policies?.results?.length > 0 && (
+          <Select
+            id="compliance-policy-select"
+            isOpen={policySelectOpen}
+            selected={policyId}
+            onSelect={handlePolicySelect}
+            onOpenChange={isSelectOpen => setPolicySelectOpen(isSelectOpen)}
+            toggle={toggle}
+            appendTo="inline"
+            shouldFocusToggleOnSelect
+            ouiaId="bulk-compliance-policy-select"
+          >
+            <SelectList>
+              {policies.results.map(policy => (
+                <SelectOption key={policy.id} value={policy.id.toString()}>
+                  {policy.name}
+                </SelectOption>
+              ))}
+            </SelectList>
+          </Select>
+        )}
+      </ModalBody>
+      <ModalFooter>{modalActions}</ModalFooter>
     </Modal>
   );
 };
