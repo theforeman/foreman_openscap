@@ -2,7 +2,10 @@
 import React, { useContext } from 'react';
 import PropTypes from 'prop-types';
 import { Button, Bullseye } from '@patternfly/react-core';
-import { ExternalLinkSquareAltIcon } from '@patternfly/react-icons';
+import {
+  ExclamationCircleIcon,
+  ExternalLinkSquareAltIcon,
+} from '@patternfly/react-icons';
 
 import { translate as __ } from 'foremanReact/common/I18n';
 import { foremanUrl } from 'foremanReact/common/helpers';
@@ -10,9 +13,9 @@ import { STATUS, HTTP_STATUS_CODES } from 'foremanReact/constants';
 import { useAPI } from 'foremanReact/common/hooks/API/APIHooks';
 import Loading from 'foremanReact/components/Loading';
 import PermissionDenied from 'foremanReact/components/PermissionDenied';
+import { EmptyStatePattern as EmptyState } from 'foremanReact/components/common/EmptyState';
 
 import OpenscapRemediationWizardContext from '../OpenscapRemediationWizardContext';
-import EmptyState from '../../EmptyState';
 import ViewSelectedHostsLink from '../ViewSelectedHostsLink';
 import { errorMsg, findFixBySnippet } from '../helpers';
 
@@ -98,21 +101,20 @@ const Finish = ({ onClose }) => {
       />
     ) : (
       <EmptyState
-        ouiaEmptyStateTitleId="oscap-rem-wiz-empty-state-title"
-        error
-        title={__('Error!')}
-        body={errorMsg(data)}
-        primaryButton={closeBtn}
+        header={__('Error!')}
+        description={errorMsg(data)}
+        icon={<ExclamationCircleIcon />}
+        status="danger"
+        action={closeBtn}
       />
     );
   const body =
     status === STATUS.RESOLVED ? (
       <EmptyState
-        ouiaEmptyStateTitleId="oscap-rem-wiz-empty-state-title"
-        title={__(
+        header={__(
           'The job has started on selected host(s), you can check the status on the job details page.'
         )}
-        body={
+        description={
           <>
             {linkToJob}
             <ViewSelectedHostsLink
@@ -122,7 +124,7 @@ const Finish = ({ onClose }) => {
             />
           </>
         }
-        primaryButton={closeBtn}
+        action={closeBtn}
       />
     ) : (
       errorComponent

@@ -1,5 +1,5 @@
 import React from 'react';
-import { screen, fireEvent } from '@testing-library/react';
+import { screen, fireEvent, waitFor } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import { Menu, MenuContent, MenuList } from '@patternfly/react-core';
 import { rtlHelpers, initMockStore } from 'foremanReact/common/testHelpers';
@@ -158,13 +158,17 @@ describe('BulkChangeOpenscapProxyModalScene', () => {
     ).toBeInTheDocument();
   });
 
-  it('closes the modal via Cancel', () => {
+  it('closes the modal via Cancel', async () => {
     openBulkModal(CHANGE_OPENSCAP_MODAL_ID, true);
     renderScene();
 
     expect(screen.getByText('Assign OpenSCAP Proxy')).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: 'Cancel' }));
-    expect(screen.queryByText('Assign OpenSCAP Proxy')).not.toBeInTheDocument();
+    await waitFor(() => {
+      expect(
+        screen.queryByText('Assign OpenSCAP Proxy')
+      ).not.toBeInTheDocument();
+    });
   });
 });
