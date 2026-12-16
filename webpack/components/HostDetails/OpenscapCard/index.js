@@ -119,7 +119,7 @@ const OpenscapCard = ({ hostDetails }) => {
               {latestReport ? (
                 <Flex
                   className="openscap-rule-results"
-                  spaceItems={{ default: 'spaceItemsXs' }}
+                  columnGap={{ default: 'columnGapXs' }}
                 >
                   <FlexItem>
                     <Label color="green" isCompact>

@@ -34,18 +34,19 @@ jest.mock('foremanReact/common/I18n', () => ({
 
 jest.mock('@patternfly/react-templates', () => ({
   TypeaheadSelect: ({
-    selectOptions,
-    selected,
+    initialOptions,
     onSelect,
     onInputChange,
-    filterFunction,
     isDisabled,
   }) => {
     const React = require('react');
     const [filter, setFilter] = React.useState('');
+    const [selected, setSelected] = React.useState('');
     const filteredOptions = filter
-      ? filterFunction(filter, selectOptions)
-      : selectOptions;
+      ? initialOptions.filter(({ content }) =>
+          content.toLowerCase().includes(filter.toLowerCase())
+        )
+      : initialOptions;
     return React.createElement(
       React.Fragment,
       null,
@@ -55,7 +56,10 @@ jest.mock('@patternfly/react-templates', () => ({
           'aria-label': 'Select policy',
           value: selected,
           disabled: isDisabled,
-          onChange: event => onSelect(event, event.target.value),
+          onChange: event => {
+            setSelected(event.target.value);
+            onSelect(event, event.target.value);
+          },
         },
         React.createElement('option', { value: '' }, 'Select policy'),
         filteredOptions.map(({ value, content }) =>
