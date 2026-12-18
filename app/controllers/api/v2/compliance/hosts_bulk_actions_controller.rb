@@ -32,7 +32,7 @@ module Api::V2
         if @policy.save
           message = _("Assigned with compliance policy: %s") % @policy.name
           process_response(true, {
-            :message => n_("Updated host: #{message}", "Updated hosts: #{message}", @hosts.count),
+            :message => n_("Updated host: %{message}", "Updated hosts: %{message}", @hosts.count) % { :message => message },
           })
         else
           render_error(:custom_error, :status => :unprocessable_entity,
@@ -47,7 +47,7 @@ module Api::V2
         @policy.unassign_hosts(@hosts)
         message = _("Unassigned from compliance policy '%s'") % @policy.name
         process_response(true, {
-          :message => n_("Updated host: #{message}", "Updated hosts: #{message}", @hosts.count),
+          :message => n_("Updated host: %{message}", "Updated hosts: %{message}", @hosts.count) % { :message => message },
         })
       end
 
@@ -66,7 +66,7 @@ module Api::V2
         if failed_host_ids.empty?
           message = _("OpenSCAP Proxy is set to %s") % @smart_proxy.name
           process_response(true, {
-            :message => n_("Updated host: #{message}", "Updated hosts: #{message}", host_count),
+            :message => n_("Updated host: %{message}", "Updated hosts: %{message}", host_count) % { :message => message },
           })
         else
           failed_count = failed_host_ids.size
