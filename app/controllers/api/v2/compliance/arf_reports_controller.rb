@@ -125,7 +125,7 @@ module Api
 
         def handle_download_error(error)
           render_error :custom_error, :status => :unprocessable_entity,
-                       :locals => { :message => _("Downloading the report failed: #{error.message}") }
+                       :locals => { :message => _("Downloading the report failed: %{error}") % { :error => error.message } }
         end
 
         def upload_fail(msg)
